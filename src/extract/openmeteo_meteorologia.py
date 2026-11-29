@@ -20,8 +20,8 @@ DAILY_VARS = (
     "precipitation_sum,rain_sum,snowfall_sum,"
     "wind_speed_10m_max,wind_gusts_10m_max,shortwave_radiation_sum,et0_fao_evapotranspiration"
 )
-CHUNK = 20  # Bloques chicos + pausa: evita 429 en IPs compartidas (D-09).
-PAUSA_BLOQUES_SEG = 3
+CHUNK = 50  # Más puntos por bloque = menos requests = menos 429 (D-09).
+PAUSA_BLOQUES_SEG = 6
 RETRIES = 4  # Compat: la reintentación real vive en src.extract._http.
 
 

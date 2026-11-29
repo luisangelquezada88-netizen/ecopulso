@@ -16,8 +16,8 @@ from src.extract._http import get_json
 
 API_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 HOURLY_VARS = "pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,us_aqi,european_aqi"
-CHUNK = 20  # Bloques chicos + pausa: evita 429 en IPs compartidas (D-09).
-PAUSA_BLOQUES_SEG = 3
+CHUNK = 50  # Más puntos por bloque = menos requests = menos 429 (D-09).
+PAUSA_BLOQUES_SEG = 6
 
 
 def _fetch_chunk(lats: list[float], lons: list[float], fecha: str) -> list[dict]:

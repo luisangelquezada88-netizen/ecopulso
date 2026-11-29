@@ -18,8 +18,8 @@ from src.extract._http import get_json
 API_URL = "https://flood-api.open-meteo.com/v1/flood"
 # La Flood API solo expone river_discharge (sin variantes mean/median/max/min).
 DAILY_VARS = "river_discharge"
-CHUNK = 20  # Bloques chicos + pausa: evita 429 en IPs compartidas (D-09).
-PAUSA_BLOQUES_SEG = 3
+CHUNK = 50  # Más puntos por bloque = menos requests = menos 429 (D-09).
+PAUSA_BLOQUES_SEG = 6
 
 
 def _fetch_chunk(lats: list[float], lons: list[float], fecha: str) -> list[dict]:

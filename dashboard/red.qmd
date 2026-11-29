@@ -92,7 +92,7 @@ if not hist.empty:
     ca = h.dropna(subset=["caudal_m3s"]).groupby(["fecha_dt", "region"])["caudal_m3s"].median().reset_index()
 
     colores = {"LatAm": "#0b3d2e", "Mundo": "#ee9b00"}
-    fig = make_subplots(rows=1, cols=3,
+    fig = make_subplots(rows=3, cols=1,
                         subplot_titles=("PM2.5 mediana (µg/m³)", "Temperatura media (°C)", "Caudal mediano (m³/s)"))
     for reg, color in colores.items():
         d = pm[pm["region"] == reg]
@@ -102,14 +102,14 @@ if not hist.empty:
         d = tp[tp["region"] == reg]
         fig.add_trace(go.Scatter(x=d["fecha_dt"], y=d["temp_media_c"], mode="lines+markers",
                                  name=reg, legendgroup=reg, showlegend=False,
-                                 line=dict(color=color, width=2), marker=dict(size=4)), row=1, col=2)
+                                 line=dict(color=color, width=2), marker=dict(size=4)), row=2, col=1)
         d = ca[ca["region"] == reg]
         fig.add_trace(go.Scatter(x=d["fecha_dt"], y=d["caudal_m3s"], mode="lines+markers",
                                  name=reg, legendgroup=reg, showlegend=False,
-                                 line=dict(color=color, width=2), marker=dict(size=4)), row=1, col=3)
-    fig.update_layout(height=360, margin=dict(l=40, r=20, t=55, b=40),
-                      legend=dict(orientation="h", y=-0.18, x=0))
-    fig.update_yaxes(type="log", row=1, col=3)
+                                 line=dict(color=color, width=2), marker=dict(size=4)), row=3, col=1)
+    fig.update_layout(height=900, margin=dict(l=40, r=20, t=55, b=40),
+                      legend=dict(orientation="h", y=-0.05, x=0))
+    fig.update_yaxes(type="log", row=3, col=1)
     fig.show(config={"responsive": True, "displaylogo": False})
 ```
 

@@ -12,9 +12,9 @@ import time
 
 import requests
 
-REINTENTOS = 6
+REINTENTOS = 8
 BASE_SEG = 5
-TOPE_SEG = 180
+TOPE_SEG = 300
 
 
 def _espera_429(resp: requests.Response, intento: int) -> float:

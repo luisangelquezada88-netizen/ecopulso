@@ -28,12 +28,33 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Fecha (ayer UTC)
         run: echo "FECHA=$(date -u -d 'yesterday' +%F)" >> $GITHUB_ENV
-      - name: Ingesta Open-Meteo x3
+      - name: Ingesta meteorología (con reintentos)
         if: github.event_name != 'push'
         run: |
-          python -m src.extract.openmeteo_meteorologia --fecha "$FECHA"
-          python -m src.extract.openmeteo_calidad_aire --fecha "$FECHA"
-          python -m src.extract.openmeteo_hidrologia --fecha "$FECHA"
+          for i in 1 2 3; do
+            python -m src.extract.openmeteo_meteorologia --fecha "$FECHA" && break
+            echo "intento $i falló; espero 300s"; sleep 300
+          done
+      - name: Pausa entre extractores
+        if: github.event_name != 'push'
+        run: sleep 120
+      - name: Ingesta calidad del aire (con reintentos)
+        if: github.event_name != 'push'
+        run: |
+          for i in 1 2 3; do
+            python -m src.extract.openmeteo_calidad_aire --fecha "$FECHA" && break
+            echo "intento $i falló; espero 300s"; sleep 300
+          done
+      - name: Pausa entre extractores
+        if: github.event_name != 'push'
+        run: sleep 120
+      - name: Ingesta hidrología (con reintentos)
+        if: github.event_name != 'push'
+        run: |
+          for i in 1 2 3; do
+            python -m src.extract.openmeteo_hidrologia --fecha "$FECHA" && break
+            echo "intento $i falló; espero 300s"; sleep 300
+          done
       - name: Fuentes anuales (solo día 1 del mes)
         if: github.event_name != 'push'
         run: |

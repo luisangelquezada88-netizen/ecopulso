@@ -560,6 +560,8 @@ a:hover { text-decoration: underline; }
 .js-plotly-plot,
 .plot-container {
   max-width: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 @media (max-width: 640px) {
@@ -882,6 +884,7 @@ body:has(.visor-app) #quarto-document-content > :first-child {
   .cell-output {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--space-3);
   }
   .js-plotly-plot {
     max-width: 100%;
