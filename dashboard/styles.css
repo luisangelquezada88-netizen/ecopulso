@@ -560,8 +560,6 @@ a:hover { text-decoration: underline; }
 .js-plotly-plot,
 .plot-container {
   max-width: 100%;
-  opacity: 0;
-  transition: opacity 0.25s ease;
 }
 
 @media (max-width: 640px) {
