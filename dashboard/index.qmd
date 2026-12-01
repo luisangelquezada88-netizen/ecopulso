@@ -116,7 +116,7 @@ g_contexto, g_paises, g_urbanas, g_cuencas = capas_poligonos()
 
 m = folium.Map(
     location=[-12, -62],
-    zoom_start=3,
+    zoom_start=4,
     tiles=None,
     control_scale=True,
     preferCanvas=True,
@@ -713,7 +713,9 @@ class EcoVisor(MacroElement):
               if (region === 'todos' || p.r === region) { b.extend([p.la, p.lo]); }
             });
             if (b.isValid()) {
-              mapObj.fitBounds(b.pad(0.10), {maxZoom: region === 'todos' ? 2 : 4});
+              mapObj.fitBounds(b.pad(0.05), {maxZoom: region === 'todos' ? 3 : 4, animate: false});
+              var zoomSuelo = (window.innerWidth < 640) ? 3 : 2;
+              if (region === 'todos' && mapObj.getZoom() < zoomSuelo) { mapObj.setZoom(zoomSuelo, {animate: false}); }
             }
           }
 
